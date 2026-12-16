@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Container } from "@/components/primitives/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { BrowserFrame } from "@/components/modules/BrowserFrame";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
+import { getSiteContent } from "@/lib/cms";
 import { getProjectsByPillar } from "@/lib/projects";
 
-export const metadata: Metadata = {
-  title: "Shopify Work | Imagyn Studios",
-  description:
-    "Live Shopify storefronts designed and built by Imagyn Studios: Clubmaru, Aftermath, Titli by Sara, Grace Store and ASAP Attire.",
-  alternates: { canonical: "/shopify/work" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { shopifyWork } = await getSiteContent();
+  return pageMetadata(shopifyWork.seo.title, shopifyWork.seo.description, "/shopify/work");
+}
 
 /** A desktop storefront capture is roughly 1.9:1; anything much taller is campaign artwork, not a site. */
 const isScreenshot = (width: number, height: number) => width / height > 1.5;
 
-export default function ShopifyWorkPage() {
-  const projects = getProjectsByPillar("shopify-commerce");
+export default async function ShopifyWorkPage() {
+  const { shopifyWork: copy } = await getSiteContent();
+  const projects = await getProjectsByPillar("shopify-commerce");
   const stores = projects.filter((p) => p.cover && p.websiteUrl && isScreenshot(p.cover.width, p.cover.height));
   const others = projects.filter((p) => !stores.includes(p));
 
@@ -27,16 +28,16 @@ export default function ShopifyWorkPage() {
       <Container width="chrome">
         <Link
           href="/services/shopify-commerce"
-          className="inline-flex text-[length:var(--font-size-small)] text-[color:var(--color-text-muted)] transition-colors hover:text-white"
+          className="tap inline-flex text-[length:var(--font-size-small)] text-[color:var(--color-text-muted)] transition-colors hover:text-white"
         >
-          Shopify &amp; Digital Commerce
+          {copy.backLabel}
         </Link>
         <div className="mt-6 grid gap-x-[var(--grid-gap)] gap-y-6 md:grid-cols-12 md:items-end">
           <h1 className="text-[length:var(--font-size-hero)] font-light leading-[var(--leading-hero)] tracking-[var(--tracking-hero)] md:col-span-7">
-            Shopify work
+            {copy.heading}
           </h1>
           <p className="max-w-[var(--measure)] text-[length:var(--font-size-body-lg)] text-[color:var(--color-text-muted)] md:col-span-4 md:col-start-9">
-            Storefronts designed and built by the studio. Every one is live, so open the shop and use it.
+            {copy.intro}
           </p>
         </div>
 
@@ -74,15 +75,15 @@ export default function ShopifyWorkPage() {
                           href={url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-white underline underline-offset-4 decoration-[var(--color-text-faint)] hover:decoration-white"
+                          className="tap font-medium text-white underline underline-offset-4 decoration-[var(--color-text-faint)] hover:decoration-white"
                         >
-                          Visit {domain}
+                          {copy.visitLabel} {domain}
                         </a>
                         <Link
                           href={`/work/${project.slug}`}
-                          className="text-[color:var(--color-text-muted)] transition-colors hover:text-white"
+                          className="tap text-[color:var(--color-text-muted)] transition-colors hover:text-white"
                         >
-                          Project page
+                          {copy.projectPageLabel}
                         </Link>
                       </div>
                     </div>
@@ -95,7 +96,7 @@ export default function ShopifyWorkPage() {
 
         {others.length > 0 && (
           <div className="border-t border-[var(--color-line)] pt-[var(--space-section-sm)]">
-            <p className="text-[length:var(--font-size-small)] text-[color:var(--color-text-faint)]">Also in e-commerce</p>
+            <p className="text-[length:var(--font-size-small)] text-[color:var(--color-text-faint)]">{copy.alsoLabel}</p>
             <ul className="mt-4 grid gap-x-[var(--grid-gap)] gap-y-6 md:grid-cols-2">
               {others.map((project) => (
                 <li key={project.slug}>
@@ -115,14 +116,14 @@ export default function ShopifyWorkPage() {
 
         <div className="mt-[var(--space-section)] flex flex-wrap items-center justify-between gap-6 border-t border-[var(--color-line)] pt-[var(--space-section-sm)]">
           <p className="max-w-[20ch] text-[length:var(--font-size-h3)] font-light leading-[var(--leading-h3)] tracking-[var(--tracking-heading)]">
-            Planning a Shopify store?
+            {copy.ctaHeading}
           </p>
           <div className="flex flex-wrap gap-4">
             <Button href="/contact?pillar=shopify-commerce" variant="primary">
-              Start a project
+              {copy.ctaPrimaryLabel}
             </Button>
             <Button href="/services/shopify-commerce" variant="outline">
-              Shopify services
+              {copy.ctaSecondaryLabel}
             </Button>
           </div>
         </div>

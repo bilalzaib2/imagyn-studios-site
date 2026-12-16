@@ -29,7 +29,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
             {index === items.length - 1 ? (
               <span aria-current="page">{item.label}</span>
             ) : (
-              <Link href={item.href} className="hover:text-[color:var(--color-ink)]">
+              <Link href={item.href} className="tap hover:text-[color:var(--color-ink)]">
                 {item.label}
               </Link>
             )}

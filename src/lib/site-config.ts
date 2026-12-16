@@ -6,4 +6,7 @@
  * DNS anywhere.
  */
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://imagyn.co";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.imagyn.co";
+
+/** Published contact address (supplied by the owner). */
+export const contactEmail = "hello@imagyn.co";

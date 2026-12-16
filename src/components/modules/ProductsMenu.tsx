@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import { reviewsProduct } from "@/lib/content";
+import type { ProductContent } from "@/types/site-content";
 
 /**
  * The header's Products item. A disclosure rather than an ARIA menu: the
@@ -12,7 +12,7 @@ import { reviewsProduct } from "@/lib/content";
  * Enter/Space and Escape behave as expected. It opens on hover for pointer
  * users and closes on Escape, an outside click, or focus leaving it.
  */
-export function ProductsMenu({ active }: { active: boolean }) {
+export function ProductsMenu({ active, product }: { active: boolean; product: ProductContent }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -78,35 +78,35 @@ export function ProductsMenu({ active }: { active: boolean }) {
         inert={!open}
       >
         <div className="rounded-[var(--radius-xl)] border border-[var(--color-line)] bg-[var(--color-bg-elevated)] p-6 text-[color:var(--color-text)] shadow-[0_1.5rem_3rem_-1rem_rgba(0,0,0,0.6)]">
-          <Link href={reviewsProduct.pageHref} onClick={() => setOpen(false)} className="group flex gap-5">
+          <Link href={product.pageHref} onClick={() => setOpen(false)} className="group flex gap-5">
             <Image
-              src={reviewsProduct.icon.src}
+              src={product.icon.src}
               alt=""
-              width={reviewsProduct.icon.width}
-              height={reviewsProduct.icon.height}
+              width={product.icon.width}
+              height={product.icon.height}
               className="size-14 shrink-0 rounded-[var(--radius-md)]"
             />
             <span className="block">
-              <span className="block text-[length:var(--font-size-small)] text-[color:var(--color-text-faint)]">An Imagyn product</span>
+              <span className="block text-[length:var(--font-size-small)] text-[color:var(--color-text-faint)]">{product.menuOwnershipLabel}</span>
               <span className="mt-0.5 block text-[length:var(--font-size-h4)] font-light tracking-[var(--tracking-heading)] transition-opacity group-hover:opacity-70">
-                {reviewsProduct.name}
+                {product.name}
               </span>
               <span className="mt-2 block text-[length:var(--font-size-small)] leading-relaxed text-[color:var(--color-text-muted)]">
-                {reviewsProduct.navBrief}
+                {product.navBrief}
               </span>
             </span>
           </Link>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--color-line)] pt-5 text-[length:var(--font-size-small)]">
-            <Link href={reviewsProduct.pageHref} onClick={() => setOpen(false)} className="font-medium text-white underline underline-offset-4 decoration-[var(--color-text-faint)] hover:decoration-white">
-              Product page
+            <Link href={product.pageHref} onClick={() => setOpen(false)} className="font-medium text-white underline underline-offset-4 decoration-[var(--color-text-faint)] hover:decoration-white">
+              {product.menuPageLabel}
             </Link>
             <a
-              href={reviewsProduct.listingUrl}
+              href={product.listingUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[color:var(--color-text-muted)] transition-colors hover:text-white"
             >
-              {reviewsProduct.listingLabel}
+              {product.listingLabel}
             </a>
           </div>
         </div>

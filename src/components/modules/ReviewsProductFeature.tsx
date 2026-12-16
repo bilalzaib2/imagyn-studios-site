@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/primitives/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
-import { reviewsProduct } from "@/lib/content";
+import type { ProductContent } from "@/types/site-content";
 
 /**
  * Imagyn Reviews on the AI & Digital Products service page: the studio's
@@ -12,7 +12,7 @@ import { reviewsProduct } from "@/lib/content";
  * because none are confirmed (CLAUDE.md §6). Links go only to the public
  * Shopify App Store listing and the existing project page.
  */
-export function ReviewsProductFeature() {
+export function ReviewsProductFeature({ product: reviewsProduct }: { product: ProductContent }) {
   return (
     <section aria-labelledby="reviews-product-heading" className="pb-[var(--space-section)]">
       <Container width="chrome">
@@ -32,14 +32,14 @@ export function ReviewsProductFeature() {
               >
                 {reviewsProduct.name}
               </h2>
-              <p className="mt-4 text-[length:var(--font-size-body-lg)] text-white">Our own product, designed and built by the studio.</p>
+              <p className="mt-4 text-[length:var(--font-size-body-lg)] text-white">{reviewsProduct.ownershipLine}</p>
             </div>
             <div className="md:col-span-4 md:col-start-9">
               <p className="max-w-[var(--measure)] text-[length:var(--font-size-body-lg)] text-[color:var(--color-text-muted)]">
                 {reviewsProduct.brief}
               </p>
               <p className="mt-4 text-[length:var(--font-size-small)] text-[color:var(--color-text-faint)]">
-                Product design, AI integration, build
+                {reviewsProduct.disciplines}
               </p>
             </div>
           </div>
@@ -52,7 +52,7 @@ export function ReviewsProductFeature() {
             </Button>
             <Link
               href={reviewsProduct.pageHref}
-              className="text-[length:var(--font-size-body)] text-white underline underline-offset-4 decoration-[var(--color-text-faint)] hover:decoration-white"
+              className="tap text-[length:var(--font-size-body)] text-white underline underline-offset-4 decoration-[var(--color-text-faint)] hover:decoration-white"
             >
               Product page
             </Link>

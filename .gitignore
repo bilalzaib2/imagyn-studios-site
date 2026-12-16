@@ -64,3 +64,6 @@ Thumbs.db
 *.indd
 *.sketch
 *.fig
+.vercel
+.env*
+!.env.example

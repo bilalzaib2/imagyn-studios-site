@@ -1,0 +1,11 @@
+# Keep development tooling, agent skills and internal docs out of the uploaded source.
+.claude
+.agents
+.impeccable
+docs
+CLAUDE.md
+AGENTS.md
+README.md
+skills-lock.json
+.env*
+.vercel

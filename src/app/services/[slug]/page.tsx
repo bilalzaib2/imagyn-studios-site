@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/primitives/Container";
 import { ProjectImage } from "@/components/modules/ProjectImage";
 import { Button } from "@/components/ui/Button";
-import { pillars, serviceGroups, pillarDetails } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms";
 import { ReviewsProductFeature } from "@/components/modules/ReviewsProductFeature";
 import { getProjectCards, getProjectsByPillar } from "@/lib/projects";
 
@@ -13,31 +14,32 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { pillars } = await getSiteContent();
   return pillars.map((pillar) => ({ slug: pillar.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const { pillars } = await getSiteContent();
   const pillar = pillars.find((p) => p.slug === slug);
-  return {
-    title: pillar ? `${pillar.name} | Imagyn Studios` : "Services | Imagyn Studios",
-    alternates: pillar ? { canonical: `/services/${pillar.slug}` } : undefined,
-  };
+  if (!pillar) return { title: "Services | Imagyn Studios" };
+  return pageMetadata(`${pillar.name} | Imagyn Studios`, pillar.description, `/services/${pillar.slug}`);
 }
 
 export default async function PillarPage({ params }: PageProps) {
   const { slug } = await params;
+  const { pillars, product, services } = await getSiteContent();
   const pillar = pillars.find((p) => p.slug === slug);
   if (!pillar) notFound();
 
-  const groups = serviceGroups[pillar.slug];
-  const projects = getProjectCards().filter((p) => p.pillar === pillar.slug);
+  const groups = pillar.serviceGroups;
+  const projects = (await getProjectCards()).filter((p) => p.pillar === pillar.slug);
   // Storefront captures are wide pages; campaign artwork is not, and would be cropped to nothing in a screen frame.
-  const storefronts = getProjectsByPillar("shopify-commerce").filter(
+  const storefronts = (await getProjectsByPillar("shopify-commerce")).filter(
     (p) => p.websiteUrl && p.cover && p.cover.width / p.cover.height > 1.5,
   );
-  const detail = pillarDetails[pillar.slug];
+  const detail = { highlight: pillar.highlight, process: pillar.process };
   // All three service pages share the wide chrome stage used by the header, Work and homepage; paragraphs keep their own measure.
   const width = "chrome";
 
@@ -48,9 +50,9 @@ export default async function PillarPage({ params }: PageProps) {
         <Container width={width}>
           <Link
             href="/services"
-            className="mb-8 inline-flex items-center gap-2 text-[length:var(--font-size-small)] text-[color:var(--color-text-muted)] transition-colors hover:text-white"
+            className="tap mb-8 inline-flex items-center gap-2 text-[length:var(--font-size-small)] text-[color:var(--color-text-muted)] transition-colors hover:text-white"
           >
-            ← All services
+            {services.backLabel}
           </Link>
           <h1 className="text-[length:var(--font-size-hero)] font-light leading-[var(--leading-hero)] tracking-[var(--tracking-hero)]">
             {pillar.shortName}
@@ -61,7 +63,7 @@ export default async function PillarPage({ params }: PageProps) {
         </Container>
       </div>
 
-      {pillar.slug === "ai-digital-products" && <ReviewsProductFeature />}
+      {pillar.slug === "ai-digital-products" && <ReviewsProductFeature product={product} />}
 
       {/* Service groups */}
       <div
@@ -106,9 +108,9 @@ export default async function PillarPage({ params }: PageProps) {
       {/* Process */}
       <div className="py-[var(--space-section)]">
         <Container width={width}>
-          <p className="label mb-4">Process</p>
+          <p className="label mb-4">{services.processLabel}</p>
           <h2 className="text-[length:var(--font-size-h2)] font-light leading-[var(--leading-h2)] tracking-[var(--tracking-h2)]">
-            How we work
+            {services.processHeading}
           </h2>
           <ol className="mt-12 md:mt-16">
             {detail.process.map((step, i) => (
@@ -137,10 +139,10 @@ export default async function PillarPage({ params }: PageProps) {
           <Container width={width}>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <h2 className="text-[length:var(--font-size-h2)] font-light leading-[var(--leading-h2)] tracking-[var(--tracking-h2)]">
-                {pillar.shortName} work
+                {pillar.shortName} {services.relatedWorkSuffix}
               </h2>
               <Button href={pillar.slug === "shopify-commerce" ? "/shopify/work" : "/work"} variant="ghost">
-                {pillar.slug === "shopify-commerce" ? "See all Shopify work →" : "See all work →"}
+                {pillar.slug === "shopify-commerce" ? services.seeAllShopifyLabel : services.seeAllWorkLabel}
               </Button>
             </div>
             {pillar.slug === "shopify-commerce" ? (
@@ -191,10 +193,10 @@ export default async function PillarPage({ params }: PageProps) {
       >
         <Container className="flex flex-col items-center text-center">
           <h2 className="max-w-[16ch] text-[length:var(--font-size-display)] font-light leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-[color:var(--color-text-on-light)]">
-            Start a {pillar.shortName.toLowerCase()} project
+            {services.pillarCtaTemplate.replace("{name}", pillar.shortName.toLowerCase())}
           </h2>
           <Button href={`/contact?pillar=${pillar.slug}`} variant="dark" className="mt-10">
-            Start a project
+            {services.pillarCtaButtonLabel}
           </Button>
         </Container>
       </section>

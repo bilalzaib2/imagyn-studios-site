@@ -4,9 +4,10 @@ import { Button } from "@/components/ui/Button";
 interface CtaPanelProps {
   heading: string;
   body: string;
+  buttonLabel?: string;
 }
 
-export function CtaPanel({ heading, body }: CtaPanelProps) {
+export function CtaPanel({ heading, body, buttonLabel = "Start a project" }: CtaPanelProps) {
   return (
     <section
       aria-labelledby="cta-heading"
@@ -24,7 +25,7 @@ export function CtaPanel({ heading, body }: CtaPanelProps) {
           {body}
         </p>
         <Button href="/contact" variant="dark" className="mt-10">
-          Start a project
+          {buttonLabel}
         </Button>
       </Container>
     </section>

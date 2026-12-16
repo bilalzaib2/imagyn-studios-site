@@ -11,7 +11,15 @@ import type { CaseStudy } from "@/types/content";
  * step, replacing the old template's "next two projects by array index"
  * — which could land you on a placeholder entry.
  */
-export function RelatedProjects({ next, related, allHref = "/work", allLabel = "All work" }: { next?: CaseStudy; related: CaseStudy[]; allHref?: string; allLabel?: string }) {
+interface RelatedProjectsProps {
+  next?: CaseStudy;
+  related: CaseStudy[];
+  allHref?: string;
+  allLabel?: string;
+  heading?: string;
+}
+
+export function RelatedProjects({ next, related, allHref = "/work", allLabel = "All work", heading = "Next project" }: RelatedProjectsProps) {
   const rest = related.filter((p) => p.slug !== next?.slug);
   if (!next && rest.length === 0) return null;
 
@@ -26,7 +34,7 @@ export function RelatedProjects({ next, related, allHref = "/work", allLabel = "
             id="next-heading"
             className="text-[length:var(--font-size-h2)] font-light leading-[var(--leading-h2)] tracking-[var(--tracking-h2)]"
           >
-            Next project
+            {heading}
           </h2>
           <Button href={allHref} variant="outline">
             {allLabel}

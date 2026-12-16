@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
-import { PageIntro } from "@/components/modules/PageIntro";
+import { LegalPageView } from "@/components/legal/LegalPageView";
+import { legalMetadata } from "@/components/legal/legal-metadata";
+import { getLegalPage } from "@/lib/cms";
 
-export const metadata: Metadata = { title: "Privacy | Imagyn Studios" };
+export const generateMetadata = (): Promise<Metadata> => legalMetadata("privacy");
 
-/** Legal entity name and policy content are not yet confirmed (docs/05 §8) — placeholder only. */
-export default function PrivacyPage() {
-  return (
-    <PageIntro title="Privacy policy: to be drafted.">
-      This page is a placeholder. A real privacy policy is published once the legal entity name
-      and data-handling details are confirmed.
-    </PageIntro>
-  );
+export default async function Page() {
+  return <LegalPageView page={await getLegalPage("privacy")} />;
 }

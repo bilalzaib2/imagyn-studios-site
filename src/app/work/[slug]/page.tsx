@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/modules/Breadcrumbs";
 import { BlockRenderer } from "@/components/case-study/BlockRenderer";
 import { CaseStudyIntro } from "@/components/case-study/CaseStudyIntro";
 import { RelatedProjects } from "@/components/case-study/RelatedProjects";
+import { getSiteContent } from "@/lib/cms";
 import { getAllProjects, getNextProject, getProject, getRelatedProjects } from "@/lib/projects";
 import { HeaderTheme } from "@/components/case-study/HeaderTheme";
 import { caseStudyThemeStyle } from "@/lib/case-study-theme";
@@ -17,13 +18,13 @@ interface PageProps {
 }
 
 /** Only published projects get routes — drafts are absent, not 404-on-render. */
-export function generateStaticParams() {
-  return getAllProjects().map((project) => ({ slug: project.slug }));
+export async function generateStaticParams() {
+  return (await getAllProjects()).map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project) return { title: "Project | Imagyn Studios" };
 
   const title = project.seo?.title ?? project.title;
@@ -52,18 +53,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project) notFound();
 
   const staged = project.flow === "stages";
+  const { work, shopifyWork, product } = await getSiteContent();
   const workHome =
     project.pillar === "shopify-commerce"
-      ? { label: "Shopify work", href: "/shopify/work" }
+      ? { label: shopifyWork.breadcrumbLabel, href: "/shopify/work", all: shopifyWork.breadcrumbLabel }
       : project.pillar === "ai-digital-products"
-        ? { label: "AI & Digital Products", href: "/services/ai-digital-products" }
-        : { label: "Work", href: "/work" };
-  const next = getNextProject(slug);
-  const related = getRelatedProjects(slug);
+        ? { label: product.backLabel, href: "/services/ai-digital-products", all: product.backLabel }
+        : { label: work.breadcrumbLabel, href: "/work", all: work.allWorkLabel };
+  const next = await getNextProject(slug);
+  const related = await getRelatedProjects(slug);
 
   /**
    * CreativeWork, built only from confirmed facts. A self-initiated concept
@@ -76,8 +78,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
     name: project.title,
     description: project.summary,
     url: `${siteUrl}/work/${project.slug}`,
-    creator: { "@type": "Organization", name: "Imagyn Studios", url: siteUrl },
-    ...(project.hero ? { image: `${siteUrl}${project.hero.src}` } : {}),
+    creator: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "Imagyn Studios", url: siteUrl },
+    // Sanity images are already absolute; local ones are site-relative.
+    ...(project.hero ? { image: new URL(project.hero.src, siteUrl).href } : {}),
     ...(project.categories.length ? { keywords: project.categories.join(", ") } : {}),
     ...(project.disclaimer ? { disambiguatingDescription: project.disclaimer } : {}),
   };
@@ -160,7 +163,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </div>
       )}
 
-      <RelatedProjects next={next} related={related} allHref={workHome.href} allLabel={workHome.label === "Work" ? "All work" : workHome.label} />
+      <RelatedProjects next={next} related={related} allHref={workHome.href} allLabel={workHome.all} heading={work.nextProjectHeading} />
     </div>
   );
 }

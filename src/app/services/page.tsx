@@ -1,33 +1,34 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Container } from "@/components/primitives/Container";
-import { pillars, serviceGroups } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms";
 import { Button } from "@/components/ui/Button";
 
-export const metadata: Metadata = {
-  title: "Services | Imagyn Studios",
-  description: "Branding & Design, Shopify & Digital Commerce, and AI & Digital Products, three connected capabilities, one studio.",
-  alternates: { canonical: "/services" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { services } = await getSiteContent();
+  return pageMetadata(services.seo.title, services.seo.description, "/services");
+}
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const { services, pillars } = await getSiteContent();
   return (
     <div className="bg-[var(--color-bg)]">
       {/* Header */}
       <div className="pt-32 pb-16 sm:pt-40">
         <Container width="chrome">
           <h1 className="text-[length:var(--font-size-hero)] font-light leading-[var(--leading-hero)] tracking-[var(--tracking-hero)]">
-            Services
+            {services.heading}
           </h1>
           <p className="mt-4 max-w-xl text-[length:var(--font-size-body-lg)] text-[color:var(--color-text-muted)]">
-            Three capabilities, one connected practice. Design is the method across all three.
+            {services.intro}
           </p>
         </Container>
       </div>
 
       {/* Pillar rows */}
       {pillars.map((pillar, i) => {
-        const groups = serviceGroups[pillar.slug];
+        const groups = pillar.serviceGroups;
         const bgClass = i === 0 ? "bg-[var(--color-bg-teal)]" : i === 1 ? "bg-[var(--color-bg-deep)]" : "bg-[var(--color-bg-warm)]";
         return (
           <section
@@ -47,16 +48,16 @@ export default function ServicesPage() {
                   </p>
                   <Link
                     href={`/services/${pillar.slug}`}
-                    className="mt-6 inline-flex items-center gap-2 text-[length:var(--font-size-small)] font-medium text-white transition-opacity hover:opacity-70"
+                    className="tap mt-6 inline-flex items-center gap-2 text-[length:var(--font-size-small)] font-medium text-white transition-opacity hover:opacity-70"
                   >
-                    Learn more →
+                    {services.learnMoreLabel}
                   </Link>
                   {pillar.slug === "shopify-commerce" && (
                     <Link
                       href="/shopify/work"
-                      className="ml-6 mt-6 inline-flex items-center gap-2 text-[length:var(--font-size-small)] font-medium text-white transition-opacity hover:opacity-70"
+                      className="tap ml-6 mt-6 inline-flex items-center gap-2 text-[length:var(--font-size-small)] font-medium text-white transition-opacity hover:opacity-70"
                     >
-                      Shopify work →
+                      {services.shopifyWorkLinkLabel}
                     </Link>
                   )}
                 </div>
@@ -89,13 +90,13 @@ export default function ServicesPage() {
       >
         <Container className="flex flex-col items-center text-center">
           <h2 className="max-w-[16ch] text-[length:var(--font-size-display)] font-light leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-[color:var(--color-text-on-light)]">
-            Ready to start?
+            {services.ctaHeading}
           </h2>
           <p className="mt-6 max-w-md text-[length:var(--font-size-body-lg)] text-[color:var(--color-text-muted-on-light)]">
-            Tell us about the project and we&apos;ll come back with how we&apos;d approach it.
+            {services.ctaBody}
           </p>
           <Button href="/contact" variant="dark" className="mt-10">
-            Start a project
+            {services.ctaButtonLabel}
           </Button>
         </Container>
       </section>

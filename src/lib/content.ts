@@ -1,4 +1,4 @@
-import type { Artefact, NavLink, Pillar, PillarDetail, ServiceGroup, ShowcaseCard, StoreFeature, WorkFeature } from "@/types/content";
+import type { Artefact, NavLink, Pillar, PillarDetail, ServiceGroup, ShowcaseCard, StoreFeature } from "@/types/content";
 
 /**
  * Placeholder site content for Phase 7 implementation.
@@ -225,53 +225,6 @@ export const homeBand = {
   body: "Every engagement begins the same way, whether it ends as an identity, a storefront or a piece of software: understand the business, find the idea, and craft it properly. Branding, commerce and AI products sit in one studio, so the thinking behind a brand carries all the way into what gets built.",
 };
 
-/**
- * Selected work, in order (D-034): Garnier leads, labelled as a
- * self-initiated concept; G3IT and PGE Smart Tech follow. Every slug here
- * must exist in `placeholderProjects` or the homepage card 404s.
- *
- * The showcase frames these cards at 4:5 (D-035). Each image was chosen
- * because it fills that frame without a crop cutting through a logo,
- * packaging label or typography (D-033): Garnier's product shot is square,
- * G3IT's wall sign is already 5:6, PGE's sign panel occupies the middle
- * 57% of a near-square frame. `focal` shifts the framing where it helps;
- * it never crops into a mark.
- */
-export const selectedWork: WorkFeature[] = [
-  {
-    slug: "garnier",
-    title: "Garnier",
-    discipline: "Self-initiated rebranding concept",
-    projectType: "self-initiated",
-    image: {
-      src: "/work/garnier/products.jpg",
-      alt: "Garnier rebranding concept: face cream jar, face wash tube and shampoo bottle in mint green",
-      width: 2000,
-      height: 2000,
-      focal: "38% 50%",
-    },
-  },
-  {
-    slug: "g3it",
-    title: "G3IT",
-    discipline: "Brand identity & guidelines",
-    projectType: "client",
-    image: {
-      src: "/work/g3it/wall-sign.jpg",
-      alt: "Group Three (G3IT) wall sign on a concrete façade",
-      width: 2396,
-      height: 2880,
-    },
-  },
-  {
-    slug: "pge-smart-tech",
-    title: "PGE Smart Tech",
-    discipline: "Brand identity & guidelines",
-    projectType: "client",
-    image: { src: "/work/pge-smart-tech/glass-sign.jpg", alt: "PGE Smart Tech blue glass sign mounted on a white wall", width: 2880, height: 2028 },
-  },
-];
-
 /** DRAFT process wording (the owner's own is still requested, D-OPEN-25). Describes how an engagement runs; no timing promise. */
 export const homeProcess = {
   heading: "We keep it simple.",
@@ -417,19 +370,6 @@ export const commerceStores: StoreFeature[] = [
     screenshot: { src: "/work/shopify/asap-attire/storefront.jpg", alt: "ASAP Attire storefront homepage", width: 1800, height: 930 },
   },
 ];
-
-/**
- * The branding showcase cards (homepage section 1): the three identity
- * projects, Garnier leading per D-034.
- */
-export const brandingCards: ShowcaseCard[] = selectedWork.map((project) => ({
-  key: project.slug,
-  title: project.title,
-  discipline: project.discipline,
-  href: `/work/${project.slug}`,
-  image: project.image,
-  presentation: project.presentation ?? ("artwork" as const),
-}));
 
 /**
  * The Shopify storefront cards (homepage section 2, directly below the

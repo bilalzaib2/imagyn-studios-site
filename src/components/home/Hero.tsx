@@ -4,7 +4,14 @@ import { Button } from "@/components/ui/Button";
 
 const rise = (step: number) => ({ "--delay": `${step * 80}ms` }) as CSSProperties;
 
-export function Hero() {
+interface HeroProps {
+  heading: string;
+  intro: string;
+  primaryLabel: string;
+  secondaryLabel: string;
+}
+
+export function Hero({ heading, intro, primaryLabel, secondaryLabel }: HeroProps) {
   return (
     <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-[var(--color-bg)] pt-[var(--header-height)]">
       {/* Subtle ambient glow */}
@@ -22,23 +29,22 @@ export function Hero() {
           className="animate-rise max-w-[15ch] text-[length:var(--font-size-hero-home)] font-light leading-[var(--leading-hero)] tracking-[var(--tracking-hero)]"
           style={rise(0)}
         >
-          Design that builds memorable brands
+          {heading}
         </h1>
 
         <p
           className="animate-rise mt-6 max-w-[34em] text-[length:var(--font-size-hero-lead)] lg:mt-8 leading-[var(--leading-body)] text-[color:var(--color-text-muted)]"
           style={rise(1)}
         >
-          Imagyn is an independent, design-first studio for branding and
-          identity, Shopify commerce, and AI-powered digital products.
+          {intro}
         </p>
 
         <div className="animate-rise mt-10 flex flex-wrap items-center gap-4 lg:mt-12" style={rise(2)}>
           <Button href="#work" variant="primary">
-            See the work
+            {primaryLabel}
           </Button>
           <Button href="/contact" variant="outline">
-            Start a project
+            {secondaryLabel}
           </Button>
         </div>
       </Container>

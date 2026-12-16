@@ -2,7 +2,7 @@
 
 import { Container } from "@/components/primitives/Container";
 import { ShowcaseCarousel } from "@/components/home/ShowcaseCarousel";
-import { storefrontCards } from "@/lib/content";
+import type { ShowcaseCard } from "@/types/content";
 import { useReveal } from "@/lib/use-reveal";
 
 /**
@@ -19,7 +19,13 @@ import { useReveal } from "@/lib/use-reveal";
  * of that link. Screenshots are real captures (2026-11-14), never rendered
  * or invented pages — CLAUDE.md §6.
  */
-export function CommerceShowcase() {
+interface CommerceShowcaseProps {
+  cards: ShowcaseCard[];
+  headingLead: string;
+  headingRest: string;
+}
+
+export function CommerceShowcase({ cards, headingLead, headingRest }: CommerceShowcaseProps) {
   const headingRef = useReveal(0.1);
 
   return (
@@ -38,9 +44,9 @@ export function CommerceShowcase() {
             id="storefronts-heading"
             className="max-w-[20ch] text-[length:var(--font-size-display)] font-light leading-[var(--leading-display)] tracking-[var(--tracking-display)]"
           >
-            <span className="text-white">Shopify storefronts</span>{" "}
+            <span className="text-white">{headingLead}</span>{" "}
             <span className="text-[color:var(--color-text-muted)]">
-              built to sell. Live shops you can open right now.
+              {headingRest}
             </span>
           </h2>
         </div>
@@ -48,7 +54,7 @@ export function CommerceShowcase() {
 
       <div className="mt-12 md:mt-16">
         <ShowcaseCarousel
-          cards={storefrontCards}
+          cards={cards}
           id="storefront-carousel"
           label="Live Shopify storefronts"
           frame="landscape"

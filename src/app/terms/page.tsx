@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
-import { PageIntro } from "@/components/modules/PageIntro";
+import { LegalPageView } from "@/components/legal/LegalPageView";
+import { legalMetadata } from "@/components/legal/legal-metadata";
+import { getLegalPage } from "@/lib/cms";
 
-export const metadata: Metadata = { title: "Terms | Imagyn Studios" };
+export const generateMetadata = (): Promise<Metadata> => legalMetadata("terms");
 
-/** Legal entity name and terms content are not yet confirmed (docs/05 §8) — placeholder only. */
-export default function TermsPage() {
-  return (
-    <PageIntro title="Terms: to be drafted.">
-      This page is a placeholder. Terms of service are published once the legal entity name and
-      engagement terms are confirmed.
-    </PageIntro>
-  );
+export default async function Page() {
+  return <LegalPageView page={await getLegalPage("terms")} />;
 }

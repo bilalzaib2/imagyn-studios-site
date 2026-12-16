@@ -23,10 +23,10 @@ const variants = {
   primary: `${pill} bg-white text-black hover:bg-white/90`,
   secondary: `${pill} bg-[var(--color-bg-card)] text-white hover:bg-[var(--color-bg-elevated)]`,
   outline: `${pill} border-2 border-[var(--color-text)] text-[color:var(--color-text)] hover:bg-[var(--color-line)]`,
-  ghost: "text-[length:var(--font-size-small)] text-white underline underline-offset-4 decoration-[var(--color-text-faint)] hover:decoration-white",
+  ghost: "tap text-[length:var(--font-size-small)] text-white underline underline-offset-4 decoration-[var(--color-text-faint)] hover:decoration-white",
   dark: `${pill} bg-[var(--color-bg)] text-white hover:bg-[var(--color-bg-elevated)]`,
   solid: `${pill} bg-white text-black hover:bg-white/90`,
-  text: "text-[length:var(--font-size-small)] text-white underline underline-offset-4 decoration-[var(--color-text-faint)] hover:decoration-white",
+  text: "tap text-[length:var(--font-size-small)] text-white underline underline-offset-4 decoration-[var(--color-text-faint)] hover:decoration-white",
   inverse: `${pill} bg-white text-black hover:bg-white/90`,
   // Borderless chevron for a glyph-only control such as carousel prev/next.
   icon: "h-[var(--pill-height)] w-[var(--pill-height)] text-white transition-opacity hover:opacity-70 disabled:opacity-30 disabled:hover:opacity-30",
@@ -52,7 +52,8 @@ export function Button({
 
   if (href) {
     return (
-      <Link href={href} className={cls} style={style} aria-label={ariaLabel}>
+      // Every pill that leads to the contact page is a "Start a project" CTA for analytics.
+      <Link href={href} className={cls} style={style} aria-label={ariaLabel} data-analytics={href === "/contact" ? "start_project" : undefined}>
         {children}
       </Link>
     );

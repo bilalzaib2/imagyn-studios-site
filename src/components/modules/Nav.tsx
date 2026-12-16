@@ -7,13 +7,29 @@ import { Container } from "@/components/primitives/Container";
 import { Logo } from "@/components/modules/Logo";
 import { ProductsMenu } from "@/components/modules/ProductsMenu";
 import { cn } from "@/lib/cn";
-import { menuNav, primaryNav, reviewsProduct } from "@/lib/content";
+import { localSiteContent } from "@/lib/page-copy";
+import type { LinkItem, ProductContent } from "@/types/site-content";
 
 function isCurrent(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Nav() {
+interface NavProps {
+  nav?: LinkItem[];
+  ctaLabel?: string;
+  product?: ProductContent;
+}
+
+/**
+ * Every prop falls back to the local content, so a header can never crash
+ * on missing data (a stale dev bundle, a partial CMS response).
+ */
+export function Nav({
+  nav: primaryNav = localSiteContent.site.nav,
+  ctaLabel = localSiteContent.site.headerCtaLabel,
+  product: reviewsProduct = localSiteContent.product,
+}: NavProps) {
+  const menuNav: LinkItem[] = [{ label: "Home", href: "/" }, ...primaryNav, { label: "Contact", href: "/contact" }];
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -89,14 +105,15 @@ export function Nav() {
               >
                 {item.label}
               </Link>
-              {item.href === "/services" && <ProductsMenu active={pathname.startsWith("/products")} />}
+              {item.href === "/services" && <ProductsMenu active={pathname.startsWith("/products")} product={reviewsProduct} />}
             </Fragment>
           ))}
           <Link
             href="/contact"
+            data-analytics="start_project"
             className="ml-2 inline-flex h-[3.25rem] items-center rounded-[var(--radius-pill)] bg-white px-7 xl:ml-4 text-[length:var(--font-size-nav)] font-medium text-black transition-opacity duration-[var(--duration-fast)] hover:opacity-90 [[data-header-theme=light]_&]:bg-black [[data-header-theme=light]_&]:text-white"
           >
-            Start a project
+            {ctaLabel}
           </Link>
         </nav>
 
@@ -183,7 +200,7 @@ export function Nav() {
                     Products
                   </span>
                   <span className="mt-1 block text-[length:var(--font-size-small)] text-[color:var(--color-text-faint)]">
-                    {reviewsProduct.name}, an Imagyn product
+                    {reviewsProduct.name}, {reviewsProduct.menuOwnershipLabel.charAt(0).toLowerCase() + reviewsProduct.menuOwnershipLabel.slice(1)}
                   </span>
                 </Link>
               )}
@@ -200,10 +217,11 @@ export function Nav() {
         >
           <Link
             href="/contact"
+            data-analytics="start_project"
             onClick={() => setOpen(false)}
             className="inline-flex h-[var(--pill-height)] items-center rounded-[var(--radius-pill)] bg-white px-6 text-[length:var(--font-size-body)] font-medium text-black"
           >
-            Start a project
+            {ctaLabel}
           </Link>
         </div>
       </div>

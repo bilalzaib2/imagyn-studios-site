@@ -13,7 +13,7 @@ const light = {
   "--color-bg-card": "#eeeeec",
   "--color-text": "#0b0b0b",
   "--color-text-muted": "#5c5c5a",
-  "--color-text-faint": "#8c8c89",
+  "--color-text-faint": "#6e6e6b",
   "--color-line": "rgba(11, 11, 11, 0.14)",
 } as CSSProperties;
 

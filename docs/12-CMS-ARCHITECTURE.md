@@ -1,6 +1,6 @@
 # 12 — CMS Architecture (Sanity-ready)
 
-> Status: `[PROPOSED]` — architecture built and in use; Sanity itself is **not installed**.
+> Status: `[PROPOSED]` — architecture built and in use. Sanity Phase 1 (foundation: Studio at `/studio-cms` and schemas) exists on branch `sanity/phase-1`; the website still reads `src/lib/case-studies.ts`, and no content has been migrated.
 > Written 2026-11-14 (D-040). Read with [11 — Design Specification](11-DESIGN-SPECIFICATION.md) §9.
 
 ## 1. The business requirement
@@ -88,3 +88,36 @@ exhaustiveness guard, so a new block type fails the build rather than silently r
 - No custom admin dashboard. Sanity Studio is the admin.
 - No fake CMS behaviour — `status`, `order` and `featured` are real and already enforced in code.
 - No live CMS connection, per instruction.
+
+## 6. Phase 1 foundation (branch `sanity/phase-1`, 2026-11-14)
+
+- Packages: `sanity`, `next-sanity`, `@sanity/vision`, `styled-components` (Studio's required peer).
+- Studio is embedded at `/studio-cms` (`src/app/studio-cms/[[...tool]]/page.tsx`, `sanity.config.ts`). It renders without the
+  site header and footer (`SiteChrome`), is disallowed in `robots.txt`, and shows an explanatory notice instead of failing the
+  build when the Sanity variables are absent.
+- Schemas live in `sanity/schemaTypes/`: `project` (mirrors `CaseStudy`), `richImage` (alt, caption, fit; hotspot replaces `focal`),
+  `seo`, `detailRow`, and the thirteen block types, including nested `stageBlock`.
+- Environment: `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SANITY_API_VERSION` (public identifiers;
+  see `.env.example`). No token is needed until draft preview.
+- Not done, by design: content migration, `src/lib/projects.ts` reading from Sanity, revalidation webhooks, and any deployment.
+
+## 7. Phase 2: content, preview and publishing (branch `sanity/phase-1`, 2026-11-15)
+
+- **Content:** 28 documents in the `development` dataset: 13 projects (6 branding, 6 Shopify, Imagyn Reviews' project record),
+  1 separate `product` (Imagyn Reviews, not a client project), 3 services, site settings, and the Home, Services, Studio, Work,
+  Shopify work, Contact and four legal pages. 57 image assets, all referenced.
+- **Non-destructive:** `scripts/migrate-content.ts` only creates documents that do not exist (replacing needs `MIGRATE_REPLACE=1`
+  and overwrites Studio edits). `scripts/migrate-additions.ts` creates new documents and fills only empty fields.
+  `scripts/verify-migration.ts` and `scripts/audit-cms.ts` are read-only checks.
+- **Reading:** `CONTENT_SOURCE=sanity` switches the site to Sanity; unset (production) it uses the local files. Every field falls back
+  to local content if Sanity is empty or unreachable (8 s timeout), a Sanity project missing fields is completed from its local twin
+  (a self-initiated project always keeps its disclaimer), and fewer than half the expected projects means local content is used.
+- **Draft preview:** Studio's Presentation tool opens the site in draft mode through `/api/draft-mode/enable`, which only accepts a link signed
+  by Studio. Public visitors never see drafts.
+- **Publishing:** `/api/revalidate` verifies Sanity's HMAC signature (`SANITY_REVALIDATE_SECRET`), rejects stale, duplicate, oversized
+  and unknown-type requests, and expires only the cache tag of the changed document type. It is inactive (404) until the secret is set.
+  Not configured in Sanity or on Vercel yet.
+
+## 8. Staging state (2026-11-15)
+
+- `production` dataset populated from `development` (28 documents, 57 assets, verified identical). Vercel variables set for Production (`production` dataset) and Preview (`development`). A Preview deployment reads Sanity and `/api/revalidate` verifies signatures. Sanity-to-Vercel delivery, the production webhook and CORS for the production domain are still open: see the handover, section 11.

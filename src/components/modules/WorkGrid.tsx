@@ -15,7 +15,7 @@ const SHARED_CATEGORY = "Brand Identity";
  * so the page never ends on an empty half. Filters are the disciplines
  * that at least two projects genuinely share; counts come from the data.
  */
-export function WorkGrid({ projects }: { projects: ProjectListing[] }) {
+export function WorkGrid({ projects, allLabel = "All work" }: { projects: ProjectListing[]; allLabel?: string }) {
   const [active, setActive] = useState("all");
 
   const options = useMemo<WorkFilterOption[]>(() => {
@@ -26,8 +26,8 @@ export function WorkGrid({ projects }: { projects: ProjectListing[] }) {
       }
     }
     const shared = [...counts].filter(([, count]) => count > 1).map(([value, count]) => ({ value, label: value, count }));
-    return [{ value: "all", label: "All work", count: projects.length }, ...shared];
-  }, [projects]);
+    return [{ value: "all", label: allLabel, count: projects.length }, ...shared];
+  }, [projects, allLabel]);
 
   const visible = useMemo(
     () => (active === "all" ? projects : projects.filter((p) => p.categories.includes(active))),

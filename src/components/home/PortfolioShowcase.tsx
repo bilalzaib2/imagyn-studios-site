@@ -1,8 +1,8 @@
 "use client";
 
 import { Container } from "@/components/primitives/Container";
-import { ShowcaseCarousel } from "@/components/home/ShowcaseCarousel";
-import { brandingCards } from "@/lib/content";
+import { LoopShowcaseCarousel } from "@/components/home/LoopShowcaseCarousel";
+import type { ShowcaseCard } from "@/types/content";
 import { useReveal } from "@/lib/use-reveal";
 
 /**
@@ -22,7 +22,14 @@ import { useReveal } from "@/lib/use-reveal";
  *  3. Incroy informs the restraint: captions sit below the frame rather than
  *     in a scrim over the artwork (which D-033 requires anyway).
  */
-export function PortfolioShowcase() {
+interface PortfolioShowcaseProps {
+  cards: ShowcaseCard[];
+  headingLead: string;
+  headingRest: string;
+  actionLabel: string;
+}
+
+export function PortfolioShowcase({ cards, headingLead, headingRest, actionLabel }: PortfolioShowcaseProps) {
   const headingRef = useReveal(0.1);
 
   return (
@@ -41,21 +48,20 @@ export function PortfolioShowcase() {
             id="work-heading"
             className="max-w-[20ch] text-[length:var(--font-size-display)] font-light leading-[var(--leading-display)] tracking-[var(--tracking-display)]"
           >
-            <span className="text-white">Crafting identity systems</span>{" "}
+            <span className="text-white">{headingLead}</span>{" "}
             <span className="text-[color:var(--color-text-muted)]">
-              that carry a point of view. From concept to every touchpoint.
+              {headingRest}
             </span>
           </h2>
         </div>
       </Container>
 
       <div className="mt-12 md:mt-16">
-        <ShowcaseCarousel
-          cards={brandingCards}
+        <LoopShowcaseCarousel
+          cards={cards}
           id="branding-carousel"
           label="Branding and identity work"
-          frame="portrait"
-          action={{ href: "/work", label: "All work" }}
+          action={{ href: "/work", label: actionLabel }}
         />
       </div>
     </section>

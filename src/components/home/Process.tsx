@@ -1,10 +1,10 @@
 "use client";
 
 import { Container } from "@/components/primitives/Container";
-import { homeProcess } from "@/lib/content";
+import type { TitledText } from "@/types/site-content";
 import { useReveal } from "@/lib/use-reveal";
 
-export function Process() {
+export function Process({ heading, steps }: { heading: string; steps: TitledText[] }) {
   const ref = useReveal(0.08);
 
   return (
@@ -21,11 +21,11 @@ export function Process() {
             id="process-heading"
             className="max-w-[16ch] text-[length:var(--font-size-h2)] font-light leading-[var(--leading-h2)] tracking-[var(--tracking-h2)]"
           >
-            We keep it simple
+            {heading}
           </h2>
 
           <ol className="mt-14 md:mt-20">
-            {homeProcess.steps.map((step, i) => (
+            {steps.map((step, i) => (
               <li
                 key={step.title}
                 className="grid gap-x-[var(--grid-gap)] gap-y-4 border-b border-white/70 py-8 md:grid-cols-12 md:items-baseline md:py-10"

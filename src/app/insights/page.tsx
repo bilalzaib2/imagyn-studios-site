@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { Container } from "@/components/primitives/Container";
 import { Section } from "@/components/primitives/Section";
 import { PageIntro } from "@/components/modules/PageIntro";
 import { insightTopics } from "@/lib/content";
 
+// Kept out of the index (and the sitemap) until there is writing to index: an empty journal is thin content.
 export const metadata: Metadata = {
-  title: "Insights | Imagyn Studios",
-  description: "Writing from Imagyn Studios on design, commerce and product.",
-  alternates: { canonical: "/insights" },
+  ...pageMetadata("Insights | Imagyn Studios", "Writing from Imagyn Studios on design, commerce and product.", "/insights"),
+  robots: { index: false, follow: true },
 };
 
 /** Whether a journal ships at all is still open — docs/02 WS-9, D-OPEN-10. No invented posts. */
