@@ -19,6 +19,9 @@ import type { CaseStudy } from "@/types/content";
 const GARNIER_DISCLAIMER =
   "Self-initiated rebranding concept by Imagyn Studios. Not commissioned by, affiliated with, or endorsed by Garnier or L'Oréal. Garnier is a trademark of its respective owner.";
 
+const INSIGNIA_DISCLAIMER =
+  "This is an independent, self-initiated rebranding concept. It is not commissioned, endorsed by, or affiliated with Insignia.";
+
 export const caseStudies: CaseStudy[] = [
   {
     slug: "garnier",
@@ -31,6 +34,16 @@ export const caseStudies: CaseStudy[] = [
     order: 1,
     categories: ["Brand Identity", "Packaging", "Retail & Signage"],
     pillar: "branding-design",
+    card: {
+      label: "Self-initiated rebranding concept",
+      image: {
+        src: "/work/garnier/products.jpg",
+        alt: "Garnier rebranding concept: face cream jar, face wash tube and shampoo bottle in mint green",
+        width: 2000,
+        height: 2000,
+        focal: "38% 50%",
+      },
+    },
     projectType: "self-initiated",
     disclaimer: GARNIER_DISCLAIMER,
     about: [
@@ -189,10 +202,14 @@ export const caseStudies: CaseStudy[] = [
     summary: "Brand identity and guidelines for an IT and digital solutions company, from mark to signage.",
     status: "published",
     featured: true,
-    featuredOrder: 2,
+    featuredOrder: 3,
     order: 2,
     categories: ["Brand Identity", "Brand Guidelines", "Signage"],
     pillar: "branding-design",
+    card: {
+      label: "Brand identity & guidelines",
+      image: { src: "/work/pge-smart-tech/glass-sign.jpg", alt: "PGE Smart Tech blue glass sign mounted on a white wall", width: 2880, height: 2028 },
+    },
     projectType: "client",
     theme: "light",
     flow: "stages",
@@ -335,10 +352,14 @@ export const caseStudies: CaseStudy[] = [
     summary: "A grid-built wordmark and full brand system for Group Three, an IT solutions company.",
     status: "published",
     featured: true,
-    featuredOrder: 3,
+    featuredOrder: 2,
     order: 3,
     categories: ["Brand Identity", "Brand Guidelines", "Stationery"],
     pillar: "branding-design",
+    card: {
+      label: "Brand identity & guidelines",
+      image: { src: "/work/g3it/wall-sign.jpg", alt: "Group Three (G3IT) wall sign on a concrete façade", width: 2396, height: 2880 },
+    },
     projectType: "client",
     theme: "light",
     flow: "stages",
@@ -682,6 +703,11 @@ export const caseStudies: CaseStudy[] = [
     order: 9,
     categories: ["Brand Identity", "Packaging"],
     pillar: "branding-design",
+    card: {
+      label: "Brand identity & packaging",
+      image: { src: "/work/afterhours/storefront.jpg", alt: "Afterhours wordmark applied to storefront signage", width: 2000, height: 1408, focal: "46% 50%" },
+    },
+    theme: "light",
     projectType: "client",
     about: [
       "Afterhours makes soulful wellness essentials: magnesium lotion, shower steamers, a neck and shoulder relief roll-on. The identity system (wordmark, emblem, colour and brand applications) carries that calm, intimate tone from product to storefront.",
@@ -710,6 +736,11 @@ export const caseStudies: CaseStudy[] = [
     order: 10,
     categories: ["Brand Identity", "Packaging"],
     pillar: "branding-design",
+    card: {
+      label: "Brand identity & packaging",
+      image: { src: "/work/earthline/lifestyle.jpg", alt: "Earthline wordmark displayed in a warm, furnished interior", width: 2000, height: 1408, focal: "52% 50%" },
+    },
+    theme: "light",
     projectType: "client",
     about: [
       "Earthline is a furniture brand built around timeless craftsmanship and natural materials. The identity (wordmark, wood-toned colour palette and brand applications) carries that same material honesty into every presentation.",
@@ -740,6 +771,11 @@ export const caseStudies: CaseStudy[] = [
     order: 11,
     categories: ["Brand Identity"],
     pillar: "branding-design",
+    card: {
+      label: "Brand identity",
+      image: { src: "/work/fachwelt/hero.jpg", alt: "Fachwelt brand identity: wordmark on glass building facade", width: 2000, height: 1408, focal: "50% 50%" },
+    },
+    theme: "light",
     projectType: "client",
     about: [
       "Fachwelt is a residential construction company built on trust, precision and lasting value. The identity (a geometric emblem, deep blue and mustard palette, and full brand guidelines) reflects that dependability across every touchpoint.",
@@ -813,6 +849,195 @@ export const caseStudies: CaseStudy[] = [
       title: "Imagyn Reviews: AI product design & build",
       description: "Our own AI-powered product for moderating and responding to customer reviews.",
       ogImage: "/reviews/dashboard.jpg",
+    },
+  },
+  {
+    slug: "insignia",
+    title: "Insignia",
+    kicker: "Self-initiated, unofficial rebranding concept",
+    summary: "A new expression of retail identity, drawn in navy and carried from packaging to the storefront.",
+    status: "published",
+    order: 14,
+    categories: ["Brand Identity", "Packaging", "Retail & Signage"],
+    pillar: "branding-design",
+    projectType: "self-initiated",
+    disclaimer: INSIGNIA_DISCLAIMER,
+    about: [
+      "An independent rebranding exploration for Insignia, bringing geometric precision and understated sophistication into a cohesive visual identity.",
+      "A distinctive symbol, a restrained navy-and-white palette and one consistent design language extend across packaging, printed materials and retail environments.",
+    ],
+    // The kicker and tags already carry project type and discipline; repeating them as rows only lengthens the opening.
+    details: [],
+    cover: {
+      src: "/work/insignia/shopping-bags.jpg",
+      alt: "Insignia rebranding concept: white and navy shopping bags carrying the geometric mark, on display blocks",
+      width: 2560,
+      height: 1877,
+      focal: "50% 42%",
+    },
+    hero: {
+      src: "/work/insignia/shopping-bags.jpg",
+      alt: "Insignia rebranding concept: white and navy shopping bags carrying the geometric mark, on display blocks",
+      width: 2560,
+      height: 1877,
+      focal: "50% 42%",
+    },
+    presentation: "editorial",
+    theme: "light",
+    flow: "stages",
+    heroLayout: "cinematic",
+    blocks: [
+      {
+        type: "stage",
+        background: "#ffffff",
+        ink: "dark",
+        blocks: [
+          {
+            type: "statement",
+            text: "A geometric mark, drawn once,",
+            muted: "and carried into every surface it touches.",
+          },
+        ],
+      },
+      {
+        // Navy stage, so the chapter marker sits on the brand's own ground before the mark itself appears.
+        type: "stage",
+        background: "#192853",
+        ink: "light",
+        spacing: "tight",
+        blocks: [
+          {
+            type: "chapter",
+            index: "01",
+            title: "Identity",
+            note: "A diamond within a square, repeated at every scale the mark appears at.",
+          },
+        ],
+      },
+      {
+        // The logo plate's own background is this same navy, so the bleed image dissolves into the band
+        // instead of reading as a boxed picture (the Garnier stand.jpg technique).
+        type: "stage",
+        background: "#192853",
+        ink: "light",
+        spacing: "none",
+        blocks: [
+          {
+            type: "media",
+            layout: "bleed",
+            image: {
+              src: "/work/insignia/mark.jpg",
+              alt: "The Insignia mark: a diamond within a square, in navy on white",
+              width: 2084,
+              height: 2084,
+            },
+          },
+        ],
+      },
+      {
+        type: "stage",
+        background: "#ffffff",
+        ink: "dark",
+        blocks: [
+          {
+            type: "chapter",
+            index: "02",
+            title: "Retail",
+            note: "The mark and wordmark share one fascia panel at the entrance.",
+          },
+          {
+            type: "media",
+            layout: "stage",
+            frame: "square",
+            image: {
+              src: "/work/insignia/storefront-white.jpg",
+              alt: "Insignia storefront signage: the mark and wordmark on a white fascia panel above a glazed entrance",
+              width: 2560,
+              height: 1707,
+            },
+          },
+        ],
+      },
+      {
+        // A soft neutral, so the navy box and the printed cards sit on quiet ground rather than white or black.
+        type: "stage",
+        background: "#f1f0ec",
+        ink: "dark",
+        blocks: [
+          {
+            type: "chapter",
+            index: "03",
+            title: "Packaging",
+            note: "Navy and white repeat from the box to the cards packed inside it.",
+          },
+          {
+            type: "mediaPair",
+            ratio: "60-40",
+            frame: "square",
+            align: "end",
+            images: [
+              {
+                src: "/work/insignia/shoe-box.jpg",
+                alt: "Insignia navy shoe box with the mark centred on the lid",
+                width: 2560,
+                height: 1646,
+              },
+              {
+                src: "/work/insignia/cards.jpg",
+                alt: "Insignia printed brand cards in navy and grey, reading Im feeling new",
+                width: 2000,
+                height: 1334,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: "stage",
+        background: "#ffffff",
+        ink: "dark",
+        blocks: [
+          {
+            type: "feature",
+            side: "left",
+            frame: "square",
+            image: {
+              src: "/work/insignia/thank-you-card.jpg",
+              alt: "Insignia thank-you insert, reading Thank you for shopping in gold foil, inside a folded card",
+              width: 1536,
+              height: 1024,
+            },
+            heading: "A quieter note inside the bag.",
+            body: "A folded insert, placed with the purchase — the one place the system allows itself a second, warmer colour.",
+          },
+        ],
+      },
+      {
+        // Near-black, so the monochrome closing capture reads as its own last word rather than sitting on white.
+        type: "stage",
+        background: "#0b0b0b",
+        ink: "light",
+        spacing: "none",
+        blocks: [
+          {
+            type: "media",
+            layout: "bleed",
+            image: {
+              src: "/work/insignia/storefront-illuminated.jpg",
+              alt: "Insignia storefront signage at night: the illuminated mark on a dark fascia panel",
+              width: 2560,
+              height: 1707,
+            },
+          },
+        ],
+      },
+    ],
+    relatedSlugs: ["garnier", "pge-smart-tech"],
+    seo: {
+      title: "Insignia: Self-initiated rebranding concept",
+      description:
+        "A self-initiated Insignia rebranding concept by Imagyn Studios, applying a navy and white identity system across packaging, retail signage and print. Not affiliated with Insignia.",
+      ogImage: "/work/insignia/shopping-bags.jpg",
     },
   },
 ];
