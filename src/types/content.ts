@@ -305,6 +305,13 @@ export interface CaseStudy {
   about?: string[];
   /** Flexible key/value rows — no hardcoded Year/Client fields, so a row that can't be filled truthfully is simply absent. */
   details: { label: string; value: string }[];
+  /**
+   * Homepage showcase card. Optional: a project without it still appears,
+   * using its `cover` and its categories, so a new project joins the
+   * carousel automatically. Set it when the portrait frame would cut the
+   * mark in the cover: a different image, a focal point, or a shorter label.
+   */
+  card?: { image: ImageRef; label: string };
   /** Card image for /work and related-project links. */
   cover?: ImageRef;
   hero?: ImageRef;
