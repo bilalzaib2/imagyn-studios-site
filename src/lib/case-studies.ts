@@ -22,6 +22,9 @@ const GARNIER_DISCLAIMER =
 const INSIGNIA_DISCLAIMER =
   "This is an independent, self-initiated rebranding concept. It is not commissioned, endorsed by, or affiliated with Insignia.";
 
+const ORLI_DISCLAIMER =
+  "Orli is a fictional product concept, created by Imagyn Studios on its own initiative. It is not a real or commercially available brand, and the name has not been cleared for commercial use. Product, retail and campaign mockups are AI-assisted visualisations.";
+
 export const caseStudies: CaseStudy[] = [
   {
     slug: "garnier",
@@ -1038,6 +1041,398 @@ export const caseStudies: CaseStudy[] = [
       description:
         "A self-initiated Insignia rebranding concept by Imagyn Studios, applying a navy and white identity system across packaging, retail signage and print. Not affiliated with Insignia.",
       ogImage: "/work/insignia/shopping-bags.jpg",
+    },
+  },
+  {
+    slug: "orli",
+    title: "Orli",
+    kicker: "Self-initiated, unofficial brand identity concept",
+    summary: "A fictional fruit-gummy supplement range, with an identity system carried from packaging into retail, digital and print.",
+    status: "published",
+    order: 15,
+    categories: ["Brand Identity", "Packaging", "Campaign Design"],
+    pillar: "branding-design",
+    projectType: "self-initiated",
+    disclaimer: ORLI_DISCLAIMER,
+    about: [
+      "Orli is a fictional range of fruit-flavoured gummy supplements, developed by Imagyn Studios as a self-initiated concept rather than for a client. Four flowers distinguish the four flavours, and the first leaf is hidden in the wordmark itself.",
+      "The brief was to make four bottles easy to tell apart on a crowded shelf: the name visible from a distance, with the nutrient, flavour and gummy count easy to read up close.",
+    ],
+    // The kicker and tags already carry project type and discipline; repeating them as rows only lengthens the opening.
+    details: [],
+    cover: {
+      src: "/work/orli/01-hero.webp",
+      alt: "Orli Vitamin C, Biotin, Zinc and Magnesium bottles on blush steps",
+      width: 1774,
+      height: 887,
+    },
+    hero: {
+      src: "/work/orli/01-hero.webp",
+      alt: "Orli Vitamin C, Biotin, Zinc and Magnesium bottles on blush steps",
+      width: 1774,
+      height: 887,
+    },
+    presentation: "editorial",
+    theme: "light",
+    flow: "stages",
+    heroLayout: "cinematic",
+    blocks: [
+      {
+        type: "stage",
+        background: "#ffffff",
+        ink: "dark",
+        blocks: [
+          {
+            type: "feature",
+            side: "left",
+            frame: "square",
+            image: {
+              src: "/work/orli/02-sign.webp",
+              alt: "The coral Orli wordmark and its leaf-shaped dot on a fluted white wall",
+              width: 1536,
+              height: 1024,
+            },
+            heading: "The brief",
+            body: "Make four bottles easy to tell apart on a crowded shelf. The name needs to be visible from a distance, while the nutrient, flavour and gummy count need to be easy to read up close.",
+          },
+        ],
+      },
+      {
+        // The brand's own ivory stock colour, so the colour and monogram studies sit on their native ground rather than white.
+        type: "stage",
+        background: "#FFFBEE",
+        ink: "dark",
+        blocks: [
+          {
+            type: "mediaPair",
+            ratio: "50-50",
+            frame: "square",
+            images: [
+              {
+                src: "/work/orli/03-colours.webp",
+                alt: "Yuzu in gold and orange, peach in pink and red, pear in mint and green, and blackberry in lilac and violet",
+                width: 1600,
+                height: 1050,
+              },
+              {
+                src: "/work/orli/04-leaf.webp",
+                alt: "The leaf above the i repeats four times to form the pear emblem",
+                width: 1600,
+                height: 900,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: "stage",
+        background: "#ffffff",
+        ink: "dark",
+        blocks: [
+          {
+            type: "chapter",
+            index: "01",
+            title: "Brand strategy",
+            note: "Each flavour gets a colour pair and a different silhouette.",
+          },
+          {
+            type: "media",
+            layout: "stage",
+            frame: "square",
+            image: {
+              src: "/work/orli/05-system.webp",
+              alt: "Identity guide with the wordmark, colour pairings, Liberation Serif headlines and DM Sans labels",
+              width: 1620,
+              height: 1125,
+            },
+          },
+          {
+            type: "text",
+            body: "The eight petals of yuzu and the four leaves of pear give shoppers a second way to recognise a favourite, even when they can only see part of a label.",
+          },
+        ],
+      },
+      {
+        type: "stage",
+        background: "#FFFBEE",
+        ink: "dark",
+        blocks: [
+          {
+            type: "media",
+            layout: "full",
+            frame: "square",
+            image: {
+              src: "/work/orli/06-labels.webp",
+              alt: "All four label fronts with the vertical Orli wordmark and cropped flowers",
+              width: 1920,
+              height: 811,
+            },
+          },
+          {
+            type: "mediaPair",
+            ratio: "50-50",
+            frame: "square",
+            images: [
+              {
+                src: "/work/orli/07-yuzu.webp",
+                alt: "Vitamin C beside fresh yuzu and translucent flower-shaped gummies",
+                width: 1086,
+                height: 1448,
+              },
+              {
+                src: "/work/orli/08-peach.webp",
+                alt: "A hand balances the peach Biotin bottle in front of a pink wall",
+                width: 1086,
+                height: 1448,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: "stage",
+        background: "#ffffff",
+        ink: "dark",
+        blocks: [
+          {
+            type: "chapter",
+            index: "02",
+            title: "Visual identity",
+            note: "Turning the wordmark on its side gives it the full height of the bottle.",
+          },
+          {
+            type: "mediaPair",
+            ratio: "50-50",
+            frame: "square",
+            images: [
+              {
+                src: "/work/orli/09-pear.webp",
+                alt: "Zinc on a limestone plinth with a green pear",
+                width: 1086,
+                height: 1448,
+              },
+              {
+                src: "/work/orli/10-berry.webp",
+                alt: "Blackberry Magnesium bottle and matching carton",
+                width: 1086,
+                height: 1448,
+              },
+            ],
+          },
+          {
+            type: "text",
+            body: "The nutrient and flavour sit upright beside the wordmark. On the blackberry carton, the flower folds around the corner so the purple petals are visible from the side.",
+          },
+        ],
+      },
+      {
+        type: "stage",
+        background: "#FFFBEE",
+        ink: "dark",
+        blocks: [
+          {
+            type: "mediaPair",
+            ratio: "50-50",
+            frame: "square",
+            images: [
+              {
+                src: "/work/orli/11-webshop.webp",
+                alt: "Orli homepage concept featuring all four flavours",
+                width: 1740,
+                height: 1772,
+              },
+              {
+                src: "/work/orli/12-digital.webp",
+                alt: "Tablet homepage and mobile Vitamin C product page",
+                width: 1536,
+                height: 1024,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: "stage",
+        background: "#ffffff",
+        ink: "dark",
+        blocks: [
+          {
+            type: "chapter",
+            index: "03",
+            title: "From shelf to screen",
+            note: "The shop opens with all four flavours in the same order as the collection photograph.",
+          },
+          {
+            type: "media",
+            layout: "stage",
+            frame: "square",
+            image: {
+              src: "/work/orli/13-pdp.webp",
+              alt: "Blackberry product page with flavour, gummy count and purchase button",
+              width: 1740,
+              height: 1300,
+            },
+          },
+          {
+            type: "text",
+            body: "Each product page brings the flavour and gummy count next to the purchase button. On a phone, the bottle comes first.",
+          },
+        ],
+      },
+      {
+        type: "stage",
+        background: "#FFFBEE",
+        ink: "dark",
+        blocks: [
+          {
+            type: "mediaPair",
+            ratio: "50-50",
+            frame: "square",
+            images: [
+              {
+                src: "/work/orli/14-shop.webp",
+                alt: "Blush retail counter, wall logo and bottles arranged by colour",
+                width: 1536,
+                height: 1024,
+              },
+              {
+                src: "/work/orli/15-paper.webp",
+                alt: "Letterpress logo cards and botanical stationery",
+                width: 1536,
+                height: 1024,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: "stage",
+        background: "#ffffff",
+        ink: "dark",
+        blocks: [
+          {
+            type: "chapter",
+            index: "04",
+            title: "Print and retail",
+            note: "Scale changes the role of each flower, from a single bloom on a box to a field of tiny petals on tissue.",
+          },
+          {
+            type: "mediaPair",
+            ratio: "60-40",
+            frame: "square",
+            images: [
+              {
+                src: "/work/orli/16-print.webp",
+                alt: "Four two-colour patterns for printed packaging",
+                width: 1620,
+                height: 1080,
+              },
+              {
+                src: "/work/orli/17-mail.webp",
+                alt: "Lilac mailer, flower-printed tissue and a pair of bottles",
+                width: 1536,
+                height: 1024,
+              },
+            ],
+          },
+          {
+            type: "text",
+            body: "At the counter, the same colours group the bottles by flavour.",
+          },
+        ],
+      },
+      {
+        type: "stage",
+        background: "#FFFBEE",
+        ink: "dark",
+        blocks: [
+          {
+            type: "mediaPair",
+            ratio: "50-50",
+            frame: "square",
+            images: [
+              {
+                src: "/work/orli/18-motif.webp",
+                alt: "A little sunshine: yellow campaign flower against soft mint",
+                width: 1080,
+                height: 1440,
+              },
+              {
+                src: "/work/orli/19-tote.webp",
+                alt: "Canvas bag with the Orli wordmark and a yellow flower",
+                width: 1086,
+                height: 1448,
+              },
+            ],
+          },
+          {
+            type: "media",
+            layout: "wide",
+            frame: "square",
+            image: {
+              src: "/work/orli/20-street.webp",
+              alt: "Two street posters pairing Pick your petal with the yuzu bottle",
+              width: 1536,
+              height: 1024,
+            },
+          },
+        ],
+      },
+      {
+        type: "stage",
+        background: "#ffffff",
+        ink: "dark",
+        blocks: [
+          {
+            type: "chapter",
+            index: "05",
+            title: "Campaign",
+            note: "“Pick your petal” invites people to choose a flavour.",
+          },
+          {
+            type: "media",
+            layout: "stage",
+            frame: "square",
+            image: {
+              src: "/work/orli/21-stories.webp",
+              alt: "Three social stories in pink, green and lilac",
+              width: 1600,
+              height: 1100,
+            },
+          },
+          {
+            type: "text",
+            body: "A poster pairs the line with a yuzu close-up. In a phone story, a single flower can carry the opening frame.",
+          },
+        ],
+      },
+      {
+        // The closing plate's own background is this same ivory, so the bleed image dissolves into the band
+        // instead of reading as a boxed picture (the Garnier stand.jpg technique).
+        type: "stage",
+        background: "#FFFBEE",
+        ink: "dark",
+        spacing: "none",
+        blocks: [
+          {
+            type: "media",
+            layout: "bleed",
+            image: {
+              src: "/work/orli/22-closing.webp",
+              alt: "The navy Orli wordmark framed by four blooms",
+              width: 1800,
+              height: 880,
+            },
+          },
+        ],
+      },
+    ],
+    relatedSlugs: ["insignia", "garnier"],
+    seo: {
+      title: "Orli: Self-initiated brand identity concept",
+      description:
+        "A self-initiated Orli brand identity concept by Imagyn Studios: a botanical system for a fictional fruit-gummy supplement range, across packaging, retail, digital and print.",
+      ogImage: "/work/orli/01-hero.webp",
     },
   },
 ];
